@@ -1,0 +1,134 @@
+.tiles {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 20px;
+}
+.land {
+  border-radius: 16px;
+  font-weight: 850;
+}
+.zone0,
+.finished .node {
+  color: var(--good);
+  background: var(--mint);
+}
+.zone1 {
+  color: var(--accent);
+  background: var(--tint);
+}
+.zone2 {
+  color: var(--pink);
+  background: var(--rose);
+}
+.zone3 {
+  color: var(--amber);
+  background: var(--peach);
+}
+.tiles .land {
+  display: grid;
+  font-size: 13px;
+  place-items: center;
+  gap: 10px;
+  padding: 18px 3px;
+}
+.tiles .land:hover {
+  transform: translateY(-4px);
+}
+.route > .land {
+  padding: 20px;
+}
+.land h2 {
+  color: var(--ink);
+}
+.path {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 6%;
+  position: relative;
+}
+.path:before {
+  content: '';
+  position: absolute;
+  inset: 24% 21%;
+  border: 3px dashed #b59bfc;
+  border-left: none;
+  border-radius: 24px;
+  opacity: 0.75;
+}
+.stop {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: var(--surface);
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.stop:nth-child(3) {
+  grid-column: 2;
+}
+.stop:nth-child(4) {
+  grid-row: 2;
+  grid-column: 1;
+}
+.node {
+  background: var(--tint);
+  color: var(--accent);
+  border-radius: 50%;
+  min-width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font: 600 21px var(--display);
+}
+.stop:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+.stop[aria-current] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--tint);
+}
+.stop[aria-current] .node {
+  color: white;
+  background: var(--purple);
+}
+.stop:not([aria-current], .finished) .node {
+  color: var(--muted);
+  background: var(--soft);
+}
+.complete-month .stop:nth-child(4) .node {
+  background: var(--peach);
+  color: var(--amber);
+}
+.stop h3,
+.route > .land h2 {
+  overflow-wrap: anywhere;
+}
+.stop .grow {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .path {
+    display: flex;
+    flex-direction: column;
+  }
+  .path:before {
+    left: 34px;
+    width: 0;
+  }
+  .stop {
+    gap: 10px;
+    padding: 12px;
+  }
+  .route > .land {
+    padding: 15px;
+  }
+}
+@media (max-width: 480px) {
+  .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}

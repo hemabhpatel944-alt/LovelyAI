@@ -1,0 +1,306 @@
+.hero {
+  background: linear-gradient(110deg, #ece5ff 10%, #e3d7ff 56%, #fce3f4);
+  border: 1px solid #ded2fb;
+  border-radius: 26px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  min-height: 260px;
+}
+[data-theme='dark'] .hero {
+  background: linear-gradient(115deg, #302447 15%, #483768 64%, #674a71);
+  border-color: #533e76;
+}
+.intro {
+  padding: 30px 0 30px clamp(24px, 3vw, 44px);
+  width: 57%;
+  position: relative;
+  z-index: 1;
+}
+.hero-label {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 850;
+  font-size: 13px;
+  background: #ffffffa8;
+  color: #6543b9;
+  padding: 6px 13px;
+  border-radius: 24px;
+}
+[data-theme='dark'] .hero-label {
+  background: #ffffff22;
+  color: white;
+}
+.hero-label b {
+  opacity: 0.55;
+}
+.hero h2 {
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.1;
+  margin: 13px 0 9px;
+  letter-spacing: -0.5px;
+}
+.hero p {
+  max-width: 435px;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+  font-weight: 650;
+  font-size: 16px;
+}
+.hero .primary {
+  margin-top: 22px;
+  padding-inline: 22px;
+}
+.study {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  height: 100%;
+  width: 52%;
+  object-fit: contain;
+  object-position: right bottom;
+  animation: float 5s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(4px);
+  }
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(315px, 1fr);
+  gap: 22px;
+}
+.card h2 svg {
+  color: var(--accent);
+  stroke-width: 2.25;
+}
+.task-card,
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.task-list {
+  margin: 10px 0 15px;
+  flex: 1;
+}
+.task {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 14px 0;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+  width: 100%;
+}
+.task + .task {
+  border-top: 1px solid var(--line);
+}
+.task small,
+.summary small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+  font-weight: 650;
+}
+.tick {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #c9c5dd;
+  color: transparent;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.task:hover .tick {
+  border-color: var(--accent);
+}
+.task .grow {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.task a.grow:hover {
+  color: var(--accent);
+}
+.tick {
+  position: relative;
+}
+.tick::before {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+.done .tick {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
+}
+.done .grow {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.method {
+  font-size: 12px;
+  padding: 6px 10px;
+}
+.m0 {
+  background: var(--rose);
+  color: var(--pink);
+}
+.m2 {
+  background: var(--mint);
+  color: var(--good);
+}
+.bar {
+  height: 8px;
+  border-radius: 10px;
+  background: var(--tint);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+  transition: width 0.45s;
+}
+.summary-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex: 1;
+  margin: 24px 0;
+  gap: 14px;
+}
+.summary-stats b {
+  font: 600 23px var(--display);
+}
+.summary-stats .stack {
+  gap: 18px;
+}
+.ring {
+  position: relative;
+  width: clamp(121px, 11.2vw, 167px);
+  max-width: 53%;
+  text-align: center;
+  box-shadow: none;
+}
+.ring circle {
+  transition: stroke-dasharray 0.55s;
+}
+.ring div {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+}
+.ring strong {
+  font: 600 32px var(--display);
+}
+.ring small {
+  justify-content: center;
+  margin: 0;
+}
+.task-card > .link,
+.summary > .link {
+  align-self: flex-start;
+}
+@media (max-width: 1100px) {
+  .dashboard-grid {
+    gap: 16px;
+  }
+  .task {
+    font-size: 15px;
+  }
+  .intro {
+    padding-block: 25px;
+  }
+}
+@media (max-width: 1020px) and (min-width: 921px) {
+  .method {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .intro {
+    width: 60%;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  .study {
+    width: 49%;
+  }
+}
+@media (max-width: 560px) {
+  .hero {
+    min-height: 286px;
+    align-items: flex-start;
+    border-radius: 22px;
+    padding-bottom: 12px;
+  }
+  .intro {
+    padding: 22px;
+    width: 100%;
+  }
+  .hero h2 {
+    font-size: clamp(26px, 7.3vw, 32px);
+  }
+  .hero p {
+    max-width: 85%;
+    line-height: 1.4;
+  }
+  .hero .primary {
+    padding-inline: 14px;
+    font-size: 14px;
+    margin-top: 30px;
+  }
+  .study {
+    width: min(64%, 255px);
+    right: -7%;
+    height: auto;
+  }
+  .task {
+    gap: 9px;
+    font-size: 14px;
+  }
+  .method {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .method svg {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .study {
+    width: 56%;
+  }
+  .hero p {
+    max-width: 100%;
+  }
+  .method {
+    display: none;
+  }
+  .task-card h2 {
+    gap: 6px;
+  }
+  .intro {
+    padding: 17px;
+  }
+  .hero .primary {
+    font-size: 13px;
+    padding-inline: 10px;
+    gap: 5px;
+  }
+}

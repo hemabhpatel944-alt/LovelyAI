@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Learn AI engineering with a four-month course, a daily study plan and your own developer app."
+    />
+    <link rel="icon" type="image/svg+xml" href="/lumi.svg" />
+    <title>LovelyAI</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('lovelyai.theme') || 'light'
+      } catch {
+        /* Private browsing may disable storage. */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

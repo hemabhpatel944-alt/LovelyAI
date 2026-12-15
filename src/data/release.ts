@@ -1,0 +1,16 @@
+export const release = [
+  'Credentials stay on the server and outside the repository',
+  'Login and per-project access checks work for two test accounts',
+  'Input validation rejects malformed and oversized requests',
+  'Request quotas, timeouts and bounded retries work',
+  'Automated API and browser tests pass',
+  'Evaluation results meet the recorded quality thresholds',
+  'Answers include supporting citations or explain missing evidence',
+  'History and feedback persist without exposing private data',
+  'Error alerts, latency and cost monitoring are active',
+  'A clean Docker build runs with runtime configuration',
+  'CI checks and staging deployment succeed',
+  'Database restore and release rollback are tested',
+  'Setup, demo and recovery instructions are in the README',
+  'The live HTTPS deployment passes the final smoke test',
+]
