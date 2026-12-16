@@ -80,6 +80,12 @@ export default function KeySettings({ onReady, onCancel }: Props) {
           />
         </label>
       </div>
+      {provider === 'OpenRouter' && (
+        <p className="muted">
+          Enter a JSON-compatible model ID such as <code>{providers.OpenRouter.model}</code>.
+          OpenRouter forwards the lesson context to the selected model’s provider.
+        </p>
+      )}
       <label>
         API key
         <input

@@ -12,6 +12,10 @@ export const providers = {
     url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
     model: 'gemini-3.8-flash',
   },
+  OpenRouter: {
+    url: 'https://openrouter.ai/api/v1/chat/completions',
+    model: 'openai/gpt-5.4-mini',
+  },
 }
 export type Credentials = { provider: keyof typeof providers; model: string; key: string }
 
@@ -39,6 +43,8 @@ or pulse on connections. Times are milliseconds. Return ONLY a JSON object match
 export class GenerationError extends Error {}
 
 function providerError(status: number) {
+  if (status === 402)
+    return 'Your provider reported insufficient credits. Check your balance or key limit.'
   if (status === 401 || status === 403)
     return 'Check your API key and model access for this provider.'
   if (status === 429)
@@ -79,6 +85,7 @@ export async function generateDiagram(
         body: JSON.stringify({
           model: auth.model,
           response_format: { type: 'json_object' },
+          provider: auth.provider === 'OpenRouter' ? { require_parameters: true } : undefined,
           messages: [
             { role: 'system', content: instructions + correction },
             { role: 'user', content: request },

@@ -30,7 +30,9 @@ The development server uses port 5174 to keep your browser storage address consi
 
 Open **Visual Explanation** beside a chapter title, or expand a topic to choose the topic or its subtopic. On the first visit, select a difficulty and enter your own API key. You can also set a key and model in **Settings**. The next new concept opens with the default difficulty for its month. **Regenerate** uses the selected difficulty and keeps previous versions.
 
-The browser calls [OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) or [Google Gemini](https://aistudio.google.com/docs/openai) directly with the selected model, lesson context and difficulty. Use a model that supports JSON chat responses. Your provider may charge for each request, including one automatic retry for an invalid diagram. Check the diagrams against the course materials.
+The browser calls [OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create), [Google Gemini](https://aistudio.google.com/docs/openai) or [OpenRouter](https://openrouter.ai/docs/api/api-reference/chat/send-chat-completion-request) directly with the selected model, lesson context and difficulty. Use a model that supports JSON chat responses. Your provider may charge for each request, including one automatic retry for an invalid diagram. Check the diagrams against the course materials.
+
+For OpenRouter, use your OpenRouter key and a model ID in `provider/model` format. The default is [openai/gpt-5.4-mini](https://openrouter.ai/openai/gpt-5.4-mini). OpenRouter forwards lesson context to a [provider that supports the requested parameters](https://openrouter.ai/docs/guides/routing/provider-selection).
 
 Use a limited key on a trusted device. Code running in your browser can access keys during use. LovelyAI keeps your key in this tab's memory and excludes it from backups. Choose **Forget key** in Settings or reload to clear it. No API key is required to view saved diagrams.
 

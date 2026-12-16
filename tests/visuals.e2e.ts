@@ -164,6 +164,37 @@ test('uses a tab key from settings, stops after a second invalid response, and r
   await expect(page.getByLabel('API key', { exact: true })).toHaveValue('')
 })
 
+test('OpenRouter uses its own key, a selectable model and JSON-capable routing', async ({
+  page,
+}) => {
+  const calls = await mockProvider(page)
+  await page.goto('/#/visual/1.0')
+  const key = page.getByLabel('API key', { exact: true })
+  await key.fill('different-provider-key')
+  await page.getByRole('combobox', { name: 'Provider' }).selectOption('OpenRouter')
+  await expect(key).toHaveValue('')
+  const model = page.getByRole('textbox', { name: 'Model' })
+  await expect(model).toHaveValue('openai/gpt-5.4-mini')
+  await model.fill('example/custom-model')
+  await key.fill(fakeKey)
+  const request = page.waitForRequest('**/chat/completions')
+  await page.getByRole('button', { name: 'Generate', exact: true }).click()
+  await expect(page.getByText('Step 1 of 2')).toBeVisible()
+  expect(calls).toHaveLength(1)
+  expect(calls[0]).toMatchObject({
+    url: 'https://openrouter.ai/api/v1/chat/completions',
+    authorization: 'Bearer ' + fakeKey,
+  })
+  expect((await request).postDataJSON()).toMatchObject({
+    model: 'example/custom-model',
+    response_format: { type: 'json_object' },
+    provider: { require_parameters: true },
+  })
+  await page.reload()
+  await expect(page.getByText('Step 1 of 2')).toBeVisible()
+  expect(calls).toHaveLength(1)
+})
+
 test('blocked storage allows playback and download with an explicit warning', async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, 'indexedDB', {
