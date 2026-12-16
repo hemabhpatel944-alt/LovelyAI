@@ -26,6 +26,18 @@ The development server uses port 5174 to keep your browser storage address consi
 6. Use **My progress** to see rewards and **Weekly review** to write reflections for any learning week. The streak uses your local date and counts days with a first completion, daily goal or completed focus session. XP rewards stay earned when you revisit tasks.
 7. **Capstone** guides you through building RepoGuide in your own project. It includes a self-assessment for launch. The guide cannot inspect or deploy your app. The exercises can start with saved model responses. A real deployment may need a model provider and hosting.
 
+## Visual Explanation
+
+Open **Visual Explanation** beside a chapter title, or expand a topic to choose the topic or its subtopic. On the first visit, select a difficulty and enter your own API key. You can also set a key and model in **Settings**. The next new concept opens with the default difficulty for its month. **Regenerate** uses the selected difficulty and keeps previous versions.
+
+The browser calls [OpenAI](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create) or [Google Gemini](https://aistudio.google.com/docs/openai) directly with the selected model, lesson context and difficulty. Use a model that supports JSON chat responses. Your provider may charge for each request, including one automatic retry for an invalid diagram. Check the diagrams against the course materials.
+
+Use a limited key on a trusted device. Code running in your browser can access keys during use. LovelyAI keeps your key in this tab's memory and excludes it from backups. Choose **Forget key** in Settings or reload to clear it. No API key is required to view saved diagrams.
+
+**My Sessions** groups versions by chapter, with search, favorites, recent activity and estimated storage use. Each version resumes at its own last step. Viewing a diagram marks its topic viewed and leaves completion, XP and quizzes unchanged. Use **Export session** or **Export all** to keep a separate JSON backup. Importing a visual backup adds versions and skips existing IDs. Clearing site data or ending private browsing can erase sessions.
+
+For offline use, open the production build online once over HTTPS or localhost and allow the service worker to finish caching the app. Use the same browser and address when offline. The Vite development server skips offline caching. New diagrams require internet access.
+
 ## Keep your progress
 
 LovelyAI runs without a login or database server. Your progress, quiz scores, notes, goals, reflections, timer and theme stay in localStorage on this browser and address. Use the same localhost port each time. Private mode, a new address or clearing site data can give you a fresh course.
@@ -86,6 +98,8 @@ All page files are in `src/pages`. A component is a reusable part of the interfa
 ### Stored data and styling
 
 - src/store/preferences.ts remembers your theme and controls the sidebar.
+- src/visuals contains the concept catalog, direct provider requests, diagram validation, animation and IndexedDB storage. VisualExplanation.tsx and MySessions.tsx are in src/pages.
+- src/offline-worker.js caches production app files listed by vite.config.ts.
 - src/store/study.ts saves your work. src/store/records.ts defines what is saved and calculates progress, dates and streaks.
 - src/store/backup.ts checks incoming JSON. src/store/rewards.ts calculates levels, badges and XP.
 - src/styles/base.css sets the theme, layout and reduced motion behavior. dashboard.css, lesson.css and roadmap.css style the corresponding pages.

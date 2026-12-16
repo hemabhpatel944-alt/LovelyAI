@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard,
+  GalleryHorizontalEnd,
   Map,
   CalendarCheck,
   NotebookPen,
@@ -33,12 +34,18 @@ import { Celebration } from './components/Rewards'
 import { Lumi } from './components/Lumi'
 import { Backup } from './pages/Backup'
 import { Review } from './pages/Review'
+import './styles/visuals.css'
+
+const VisualExplanation = lazy(() => import('./pages/VisualExplanation'))
+const MySessions = lazy(() => import('./pages/MySessions'))
+const KeySettings = lazy(() => import('./visuals/KeySettings'))
 
 const pages = [
   ['/', 'Dashboard', LayoutDashboard],
   ['/roadmap', 'Roadmap', Map],
   ['/planner', 'Daily planner', CalendarCheck],
   ['/notebook', 'Notebook', NotebookPen],
+  ['/sessions', 'My Sessions', GalleryHorizontalEnd],
   ['/progress', 'My progress', ChartNoAxesColumn],
   ['/review', 'Weekly review', CalendarRange],
   ['/capstone', 'Capstone', Rocket],
@@ -64,8 +71,8 @@ function Navigation({ mobile = false }) {
       <Brand />
       <nav aria-label="Main">
         {pages.map(([path, name, Icon], i) => (
-          <div key={path} className={i === 7 ? 'mt-auto' : ''}>
-            {i === 7 && <Lumi />}
+          <div key={path} className={path === '/settings' ? 'mt-auto' : ''}>
+            {path === '/settings' && <Lumi />}
             {i === 4 && <div className="nav-line" />}
             <NavLink to={path} title={name} aria-label={name}>
               <Icon size={21} />
@@ -134,7 +141,7 @@ export default function App() {
   const { compact, theme, changeTheme } = usePreferences()
   const title =
     pages.find(([path]) => (path === '/' ? pathname === '/' : pathname.startsWith(path)))?.[1] ??
-    'LovelyAI'
+    (pathname.startsWith('/visual/') ? 'Visual Explanation' : 'LovelyAI')
   const next = theme === 'light' ? 'dark' : 'light'
   useEffect(() => {
     drawer.current?.close()
@@ -206,37 +213,42 @@ export default function App() {
               Browser storage is unavailable or full. Export your progress before closing this tab.
             </p>
           )}
-          <Routes>
-            <Route path="/planner" element={<Planner />} />
-            <Route path="/progress" element={<Progress />} />
-            <Route path="/notebook" element={<Notebook />} />
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/roadmap" element={<Roadmap />} />
-            <Route path="/roadmap/month/:month" element={<Roadmap single />} />
-            <Route path="/roadmap/chapter/:id" element={<ChapterPage />} />
-            <Route
-              path="/settings"
-              element={
-                <>
-                  <Appearance />
-                  <Backup />
-                </>
-              }
-            />
-            <Route path="/review/:week?" element={<Review />} />
-            <Route path="/capstone" element={<Capstone />} />
-            <Route
-              path="*"
-              element={
-                <section className="card stack">
-                  <h2>Page not found</h2>
-                  <Link to="/" className="link">
-                    Return to dashboard
-                  </Link>
-                </section>
-              }
-            />
-          </Routes>
+          <Suspense fallback={<p role="status">Loading…</p>}>
+            <Routes>
+              <Route path="/sessions" element={<MySessions />} />
+              <Route path="/visual/:key" element={<VisualExplanation />} />
+              <Route path="/planner" element={<Planner />} />
+              <Route path="/progress" element={<Progress />} />
+              <Route path="/notebook" element={<Notebook />} />
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/roadmap" element={<Roadmap />} />
+              <Route path="/roadmap/month/:month" element={<Roadmap single />} />
+              <Route path="/roadmap/chapter/:id" element={<ChapterPage />} />
+              <Route
+                path="/settings"
+                element={
+                  <>
+                    <Appearance />
+                    <Backup />
+                    <KeySettings />
+                  </>
+                }
+              />
+              <Route path="/review/:week?" element={<Review />} />
+              <Route path="/capstone" element={<Capstone />} />
+              <Route
+                path="*"
+                element={
+                  <section className="card stack">
+                    <h2>Page not found</h2>
+                    <Link to="/" className="link">
+                      Return to dashboard
+                    </Link>
+                  </section>
+                }
+              />
+            </Routes>
+          </Suspense>
         </div>
       </main>
       <nav className="mobile bottom" aria-label="Quick navigation">

@@ -5,6 +5,7 @@ import { clockState, localDate, type Goal } from './records'
 export { percentage } from './records'
 
 export type Study = Records & {
+  markViewed: (key: string) => void
   saveGoals: (day: string, goals: Goal[]) => void
   finishTimer: () => void
   storageError: boolean
@@ -26,6 +27,7 @@ function load() {
 }
 export const useStudy = create<Study>((set) => ({
   ...load(),
+  markViewed: (key) => set((s) => (s.viewed.includes(key) ? s : { viewed: [...s.viewed, key] })),
   saveGoals: (day, goals) =>
     set((s) => {
       const history = { ...s.history }

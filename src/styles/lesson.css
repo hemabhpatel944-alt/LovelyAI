@@ -2,6 +2,16 @@
   font: 550 20px var(--display);
   line-height: 1.7;
 }
+.topic-heading::-webkit-details-marker {
+  display: none;
+}
+.lesson[open] .topic-heading > span > svg {
+  transform: rotate(90deg);
+}
+.topic-heading .secondary {
+  font-family: 'Nunito Sans Variable', sans-serif;
+  line-height: 1.5;
+}
 .lesson summary .pill {
   font:
     800 13px 'Nunito Sans Variable',

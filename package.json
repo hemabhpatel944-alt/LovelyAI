@@ -14,11 +14,13 @@
     "@fontsource-variable/fredoka": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/nunito-sans": "^5.3.1",
+    "dexie": "^4.4.7",
     "lucide-react": "^1.92.0",
     "motion": "^12.43.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7",
+    "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

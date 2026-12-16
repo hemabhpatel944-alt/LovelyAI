@@ -1,7 +1,16 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { NoteBox } from './Progress'
-import { ArrowLeft, ArrowRight, ExternalLink, Search, CheckCircle2, Circle } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  Search,
+  CheckCircle2,
+  ChevronRight,
+  Circle,
+  Workflow,
+} from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { chapterPath, chapters, months, monthPath } from '../data/course'
 import { activities, lessons } from '../data/lessons'
@@ -9,7 +18,20 @@ import { videos } from '../data/videos'
 import { examples } from '../data/examples'
 import { percentage, useStudy } from '../store/study'
 import { Bar } from '../components/Progress'
+import { visualPath } from '../visuals/catalog'
 import '../styles/lesson.css'
+
+function Explain({ conceptKey, name }: { conceptKey: string; name: string }) {
+  return (
+    <Link
+      className="secondary"
+      to={visualPath(conceptKey)}
+      aria-label={'Visual Explanation for ' + name}
+    >
+      <Workflow /> Visual Explanation
+    </Link>
+  )
+}
 
 function Quiz({ id }: { id: number }) {
   const { grade, scores } = useStudy()
@@ -94,7 +116,7 @@ export function ChapterPage() {
         document.getElementById(target)?.scrollIntoView({ block: 'center' }),
       )
   }, [target])
-  const { completed, toggle } = useStudy()
+  const { completed, toggle, viewed } = useStudy()
   if (!chapter || !lesson) return <Navigate to="/roadmap" replace />
   const items = activities(id)
   const progress = percentage(id, completed)
@@ -131,7 +153,10 @@ export function ChapterPage() {
           <span className="pill">Chapter {id} · 8 hours</span>
           <b>{progress}% complete</b>
         </div>
-        <h2>{chapter.title}</h2>
+        <div className="spread wrap">
+          <h2>{chapter.title}</h2>
+          <Explain conceptKey={String(id)} name={chapter.title} />
+        </div>
         <p>{chapter.goal}</p>
         <Bar value={progress} />
       </section>
@@ -149,14 +174,22 @@ export function ChapterPage() {
           key={t.name}
           open={target ? target === items[i].key : i === 0}
         >
-          <summary>
-            {i + 1}. {t.name} {completed.includes(items[i].key) && '✓'}
-            <span className="pill">
-              {t.method} · {t.hours}h
+          <summary className="topic-heading spread wrap">
+            <span>
+              <ChevronRight className="inline-block" size={19} aria-hidden="true" /> {i + 1}.{' '}
+              {t.name} {completed.includes(items[i].key) && '✓'}
+              {viewed.includes(items[i].key) && <span className="pill">Viewed</span>}
+              <span className="pill">
+                {t.method} · {t.hours}h
+              </span>
             </span>
+            <Explain conceptKey={items[i].key} name={t.name} />
           </summary>
           <div className="stack mt-5">
-            <h3>{t.subtopic}</h3>
+            <div className="spread wrap">
+              <h3>{t.subtopic}</h3>
+              <Explain conceptKey={items[i].key + '.sub'} name={t.subtopic} />
+            </div>
             <p>{t.learn}</p>
             <div>
               {t.resources.map((key) => {

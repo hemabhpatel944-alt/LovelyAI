@@ -8,6 +8,12 @@ import '@fontsource-variable/jetbrains-mono'
 import './styles/base.css'
 import App from './App'
 
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(() => {
+    // The app can still run online when service workers are blocked.
+  })
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>

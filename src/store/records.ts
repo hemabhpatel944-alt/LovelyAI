@@ -9,6 +9,7 @@ export function clockState(minutes = 25, focus = true, chapter = 1) {
   return { minutes, focus, chapter, seconds: minutes * 60, deadline: 0 }
 }
 export type Records = {
+  viewed: string[]
   reviews: Record<string, string[]>
   goals: Record<string, Goal[]>
   sessions: Session[]
@@ -19,6 +20,7 @@ export type Records = {
   history: Record<string, Event>
 }
 export const empty: Records = {
+  viewed: [],
   completed: [],
   scores: {},
   notes: {},

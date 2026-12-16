@@ -26,7 +26,9 @@ export function snapshot(s: Records) {
 
 export function readRecords(input: unknown): Records {
   check(object(input))
-  const data = input as unknown as Records
+  const data = { viewed: [], ...input } as unknown as Records
+  check(Array.isArray(data.viewed) && data.viewed.every((key) => topicKeys.has(key)))
+  check(new Set(data.viewed).size === data.viewed.length)
   for (const field of [data.notes, data.scores, data.reviews, data.goals, data.history, data.timer])
     check(object(field))
   check(Array.isArray(data.completed) && data.completed.every((k) => keys.has(k)))
